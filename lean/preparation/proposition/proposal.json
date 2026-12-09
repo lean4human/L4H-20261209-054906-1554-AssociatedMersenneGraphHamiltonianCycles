@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Positions are labelled, so a rotation may give a different vertex.",
+      "id": "labelled-circular-positions",
+      "lean_fragment": "def mersenneOffset {n : ℕ} (i : Fin n) (j : ℕ) : Fin n :=\n  letI : NeZero n := ⟨Nat.ne_of_gt (Nat.zero_lt_of_lt i.isLt)⟩\n  Fin.ofNat n (i.val + j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its vertices are labelled binary words of length $n$ written on a circle, with every maximal block of $1$s immediately followed by a strictly longer block of $0$s.",
+      "id": "strict-following-zero-run",
+      "lean_fragment": "def mersenneRunStart {n : ℕ} (w : Fin n → Bool) (i : Fin n) (r : ℕ) : Prop :=\n  w (mersenneOffset i (n - 1)) = false ∧\n    (∀ j < r, w (mersenneOffset i j) = true) ∧\n    w (mersenneOffset i r) = false\n\n/-- Each block of ones of length r is followed by at least r + 1 zeros. -/\ndef mersenneAdmissible {n : ℕ} (w : Fin n → Bool) : Prop :=\n  (n = 0 ∨ ∃ i, w i = false) ∧\n    ∀ i r, mersenneRunStart w i r →\n      ∀ j ≤ r, w (mersenneOffset (mersenneOffset i r) j) = false",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The all-zero word is allowed, with the empty word used at $n=0$ as in Section 1.",
+      "id": "empty-and-all-zero-words",
+      "lean_fragment": "def mersenneAdmissible {n : ℕ} (w : Fin n → Bool) : Prop :=\n  (n = 0 ∨ ∃ i, w i = false) ∧\n    ∀ i r, mersenneRunStart w i r →\n      ∀ j ≤ r, w (mersenneOffset (mersenneOffset i r) j) = false\n\ndef mersenneVertex (n : ℕ) := {w : Fin n → Bool // mersenneAdmissible w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two vertices are adjacent if their Hamming distance is $1$.",
+      "id": "hamming-one-edges",
+      "lean_fragment": "def mersenneAdjacent {n : ℕ} (u v : mersenneVertex n) : Prop :=\n  ∃ i, u.val i ≠ v.val i ∧ ∀ j, j ≠ i → u.val j = v.val j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Hamiltonian cycle is a simple cycle of length at least $3$ that visits every vertex.",
+      "id": "spanning-simple-cycle",
+      "lean_fragment": "def mersenneHasHamiltonianCycle (n : ℕ) : Prop :=\n  ∃ m : ℕ, ∃ order : Fin (m + 3) ≃ mersenneVertex n,\n    ∀ i, mersenneAdjacent (order i) (order (i + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine exactly which $n\\ge 0$ give a Hamiltonian cycle in $\\mathcal M_n$. The classification to prove is $\\{n\\ge 0 : \\mathcal M_n\\text{ has a Hamiltonian cycle}\\}=\\varnothing$.",
+      "id": "empty-classification",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ¬ mersenneHasHamiltonianCycle n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b4d545987b95fd7743499aeca1f160940f4b733c",
+  "reading": {
+    "en": {
+      "contribution": "The proposition gives the empty classification. The longest single-run words force incident cycle edges that close among nonzero words. The all-zero vertex then contradicts spanning, and vertices of degree below two handle lengths below five.",
+      "credit": "Jianxin Wei and Yujun Yang posed the question in arXiv:2407.08237v1, §6, p. 17. Their §3.3, Lemmas 3.5 and 3.6, give local endpoint-deletion facts. The separate Lean solution uses TrureTuring's fixed local degree results and derives the spanning-cycle obstruction.",
+      "motivation": "Question 6.1 asks when all circular run-constrained binary strings can be arranged cyclically with exactly one bit changed at each step.",
+      "statement": "For each integer $n\\ge 0$, let $\\mathcal M_n$ be the associated Mersenne graph. Its vertices are labelled binary words of length $n$ written on a circle, with every maximal block of $1$s immediately followed by a strictly longer block of $0$s. Two vertices are adjacent if their Hamming distance is $1$.\n\nDetermine exactly which $n\\ge 0$ give a Hamiltonian cycle in $\\mathcal M_n$. The classification to prove is $\\{n\\ge 0 : \\mathcal M_n\\text{ has a Hamiltonian cycle}\\}=\\varnothing$.",
+      "title": "Hamiltonian cycles in associated Mersenne graphs (Wei–Yang, Question 6.1)"
+    },
+    "zh": {
+      "contribution": "Lean 命题把答案刻画为空集。最长单个 1 块顶点强制选取环边，使环限制在一组非零词中，与必须经过全零词矛盾。长度小于五时可用度数小于二的顶点排除。",
+      "credit": "Jianxin Wei 与 Yujun Yang 在 arXiv:2407.08237v1 第 6 节第 17 页提出问题。第 3.3 节引理 3.5 和 3.6 分析端点删除。独立 Lean 解答使用固定 TrureTuring 版本的局部度数结果，并推出生成环障碍。",
+      "motivation": "问题 6.1 询问哪些长度允许将全部满足环形连续块约束的二进制词排成一个循环，每步恰改动一位。",
+      "statement": "对每个非负整数 $n$，令 $\\mathcal M_n$ 为关联梅森图。顶点是位置带标号的长度为 $n$ 的环形二进制词，其中每个极大的 $1$ 块后面都紧接着一个严格更长的 $0$ 块。两个顶点的汉明距离为 $1$ 时相邻。\n\n确定所有使 $\\mathcal M_n$ 含有哈密顿环的 $n\\ge 0$。待证分类为 $\\{n\\ge 0 : \\mathcal M_n\\text{ 含有哈密顿环}\\}=\\varnothing$。",
+      "title": "关联梅森图的哈密顿环（Wei–Yang 问题 6.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-054906-1554-AssociatedMersenneGraphHamiltonianCycles",
+  "review_scope": {
+    "boundary_cases": "The target uses the singleton empty-word graph from §1 at n = 0. The variant empty count in §3.1 also excludes a Hamiltonian cycle. The all-zero word is present at every length, and an all-one word at positive length fails the following-zero condition.",
+    "correspondence": {
+      "conclusion": "The registered answer is that no length admits a Hamiltonian cycle. A universal negation of the cycle predicate expresses exactly that the set of qualifying lengths is empty.",
+      "correspondence": "The frozen English manuscript and both publication translations give the same graph and empty classification as the pinned Lean target. A bijection with a cyclic index set expresses spanning simplicity and includes the closing edge.",
+      "definitions": "Sections 1–2 and Fig. 1 supply labelled circular binary words, strict zero-run inequalities, Hamming-one edges and the simple graph setting. A Hamiltonian cycle is a simple cycle through every vertex.",
+      "hypotheses": "The input is any nonnegative length. Each vertex is a binary word satisfying the circular constraint in §1, with the empty word in length zero. There are no additional assumptions on the length.",
+      "reviewer": "site-review-VnHvla5ZkG86X257rQ_KfTsn70CRPc_WMv_kJ4L3uiU",
+      "scope": "The cycle clause is one of the two requests in Question 6.1. The path clause and Questions 6.2 and 6.3 have separate targets. The empty classification is the registered answer to the question posed by Wei and Yang, whose local endpoint-deletion argument is credited in §3.3.",
+      "source_statement": "Wei and Yang, Associated Mersenne graphs, arXiv:2407.08237v1, §6, p. 17, Question 6.1 asks which M_n are Hamiltonian or have a Hamiltonian path. The registered clause concerns Hamiltonian cycles."
+    },
+    "dependencies": "Mathlib.Algebra.Group.Fin.Basic supplies cyclic Fin arithmetic. The frozen graph and classification have no TrureTuring import. The accompanying proof uses fixed single-run and zero-word degree results and proves the global deduction.",
+    "domains": "For each n in the natural numbers the words are functions from labelled positions Fin n to Bool. Positive positions are cyclically indexed, and the cycle index has size at least three.",
+    "nonvacuity": "Every dimension has the all-zero vertex in the adopted model. Fig. 1 and the small lists in §3.1 show both edges and nontrivial graph sizes, such as 11 vertices at n = 5. The obstruction there requires more than the minimum cycle size.",
+    "preparer": "site-publication-b4d545987b95fd7743499aeca1f160940f4b733c",
+    "reviewer": "site-review-VnHvla5ZkG86X257rQ_KfTsn70CRPc_WMv_kJ4L3uiU",
+    "source_sha256": "d90ef1f2e9fafced0f0d768f0d6b62cd94a046efa165ed05533be26408cd8096",
+    "target_digest": "6985b4c5e117dc30759bcf27bd4b09decb5810b5f58c3c5bc9f8054588b302bc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jianxin Wei",
+      "Yujun Yang"
+    ],
+    "locator": "arXiv:2407.08237v1, §6, p. 17, Question 6.1, Hamiltonian-cycle clause. See §1, pp. 3–4 for the graph and §3.3, p. 9 for the local neighbor analysis.",
+    "path": "README.md",
+    "prior_credit": "Jianxin Wei and Yujun Yang posed the question and established the local adjacency facts in §3.3, including endpoint deletion in Lemmas 3.5 and 3.6. The empty classification follows by applying those facts to every rotation of a longest block of 1s. The resulting forced cycle omits the all-zero word. The Lean deduction uses TrureTuring’s fixed single-run and zero-word degree lemmas for the local degree input.",
+    "revision": "b4d545987b95fd7743499aeca1f160940f4b733c",
+    "sha256": "d90ef1f2e9fafced0f0d768f0d6b62cd94a046efa165ed05533be26408cd8096"
+  },
+  "source_digest": "d90ef1f2e9fafced0f0d768f0d6b62cd94a046efa165ed05533be26408cd8096",
+  "sources": {
+    "README.md": {
+      "sha256": "d90ef1f2e9fafced0f0d768f0d6b62cd94a046efa165ed05533be26408cd8096"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Fin.Basic\n\n/-- Move a given number of positions forward in the labelled circular word. -/\ndef mersenneOffset {n : ℕ} (i : Fin n) (j : ℕ) : Fin n :=\n  letI : NeZero n := ⟨Nat.ne_of_gt (Nat.zero_lt_of_lt i.isLt)⟩\n  Fin.ofNat n (i.val + j)\n\n/-- The start of a block of ones, with a zero on each side. -/\ndef mersenneRunStart {n : ℕ} (w : Fin n → Bool) (i : Fin n) (r : ℕ) : Prop :=\n  w (mersenneOffset i (n - 1)) = false ∧\n    (∀ j < r, w (mersenneOffset i j) = true) ∧\n    w (mersenneOffset i r) = false\n\n/-- Each block of ones of length r is followed by at least r + 1 zeros. -/\ndef mersenneAdmissible {n : ℕ} (w : Fin n → Bool) : Prop :=\n  (n = 0 ∨ ∃ i, w i = false) ∧\n    ∀ i r, mersenneRunStart w i r →\n      ∀ j ≤ r, w (mersenneOffset (mersenneOffset i r) j) = false\n\ndef mersenneVertex (n : ℕ) := {w : Fin n → Bool // mersenneAdmissible w}\n\n/-- Edges of the associated Mersenne graph change exactly one bit. -/\ndef mersenneAdjacent {n : ℕ} (u v : mersenneVertex n) : Prop :=\n  ∃ i, u.val i ≠ v.val i ∧ ∀ j, j ≠ i → u.val j = v.val j\n\n/-- A spanning simple cycle is a cyclic ordering of all vertices of length at least three. -/\ndef mersenneHasHamiltonianCycle (n : ℕ) : Prop :=\n  ∃ m : ℕ, ∃ order : Fin (m + 3) ≃ mersenneVertex n,\n    ∀ i, mersenneAdjacent (order i) (order (i + 1))\n\n/-- Wei and Yang, Question 6.1 (cycle part). The set of dimensions is empty. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ¬ mersenneHasHamiltonianCycle n\n",
+    "state": "preparing",
+    "target_digest": "6985b4c5e117dc30759bcf27bd4b09decb5810b5f58c3c5bc9f8054588b302bc"
+  },
+  "target_id": "proposition"
+}
