@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 there is no position at which to take an offset. At n = 1 every offset returns the sole position.",
+      "clause": "labelled-circular-positions",
+      "conclusion": "Circular indexing wraps the final label to the first while retaining the underlying position labels.",
+      "definitions": "Fin n retains all n labels, and Fin.ofNat n reduces the original label plus the shift modulo n.",
+      "dependencies": "Mathlib's Fin.ofNat implements modular reduction, and n − 1 is the shift to the preceding label when n is positive.",
+      "hypotheses": "The input i : Fin n provides i.val < n and hence the positive modulus needed for the offset.",
+      "nonvacuity": "For n = 3 the shifts of 001 give 001, 010 and 100, listed as distinct vertices in §3.1.",
+      "quantifiers": "For every natural length, offsets are defined for each available labelled position and every natural shift.",
+      "scope_and_credit": "Wei and Yang use words in §1 and list distinct rotations in Fig. 1 and §3.1. This determines the labelled graph model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A proposed run of length zero already assumes the tested bit is zero, so its consequent repeats that fact. The all-one word at positive length is excluded explicitly.",
+      "clause": "strict-following-zero-run",
+      "conclusion": "The zero block immediately after each nonempty one block has length at least r + 1, equivalent to being strictly longer than r.",
+      "definitions": "A preceding zero, r consecutive ones and an ending zero identify a maximal run for r > 0. Offsets zero through r from the ending zero give r + 1 zeros.",
+      "dependencies": "The test uses the offset operation twice to count the zeros starting at the first position after the one block, including that position.",
+      "hypotheses": "In positive length the word must contain a zero. Every nonempty run then has a preceding and a following position, and any candidate r at least n contradicts the preceding zero.",
+      "nonvacuity": "The length-five word 11000 satisfies the condition, including its rotations. A one block of length two followed by only two zeros fails.",
+      "quantifiers": "For each word, the Lean condition ranges over every start index i and every proposed run length r.",
+      "scope_and_credit": "The circular run condition comes from Wei and Yang §1, p. 3. The strict bound agrees with their length-five word list in §3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Section 1, p. 4 sets M_0 to the singleton empty word. Section 3.1, p. 7 assigns vertex count zero. Neither size can support a simple cycle of length at least three.",
+      "clause": "empty-and-all-zero-words",
+      "conclusion": "The empty word gives the singleton graph at n = 0, and the all-zero word belongs to every positive-length graph.",
+      "definitions": "At length zero functions from Fin 0 to Bool give a unique empty word. At positive length the constant-false function gives the all-zero word.",
+      "dependencies": "At n = 0 the universal run test has no start index. At positive lengths the all-zero word has no nonempty one run to test.",
+      "hypotheses": "The disjunction admits n = 0 directly. For any positive n the all-zero word satisfies the required existence of a zero.",
+      "nonvacuity": "In the adopted convention the vertex family is inhabited at every length. At n = 1 the unique vertex is the word 0, agreeing with §1.",
+      "quantifiers": "The vertex subtype is formed for every natural length and includes each word with a proof of admissibility.",
+      "scope_and_credit": "Wei and Yang state the singleton empty-word convention explicitly. That convention fixes the registered graph at n = 0 while leaving the cycle classification the same under both counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty word admits no differing index. In dimensions one and two the only admissible word is all-zero, so no edge exists.",
+      "clause": "hamming-one-edges",
+      "conclusion": "The predicate is symmetric because inequality and equality of bits are symmetric. A word has no edge to itself.",
+      "definitions": "The existence of one differing position with agreement elsewhere is equivalent to Hamming distance one.",
+      "dependencies": "The word functions are compared componentwise through the subtype values, so the edge definition depends only on their labelled binary coordinates.",
+      "hypotheses": "The endpoints are from the admissible-word subtype and therefore are both vertices of the graph.",
+      "nonvacuity": "The words 000 and 001 are admissible at length three and differ at exactly one position, giving an edge in Fig. 1.",
+      "quantifiers": "For each pair of admissible words, adjacency quantifies over a position of disagreement and every other labelled position.",
+      "scope_and_credit": "Wei and Yang define Hamming distance in §1, p. 1 and use distance one in the graph definition on pp. 3–4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the last index the modular sum i + 1 is zero. An empty or singleton graph fails to admit the required bijection.",
+      "clause": "spanning-simple-cycle",
+      "conclusion": "A witness yields a Hamiltonian cycle, and enumerating a Hamiltonian cycle in order gives a witness with m equal to its length minus three.",
+      "definitions": "Injectivity gives a simple ordering, surjectivity makes it spanning, and the edge predicate connects every index to its modular successor.",
+      "dependencies": "The cycle predicate uses the word-level adjacency and the Fin additive structure from the target's Mathlib import.",
+      "hypotheses": "There must be at least three positions in the ordering. Only edges between successive entries are required, so chords are allowed.",
+      "nonvacuity": "At n = 3 the graph has four vertices, so size alone would allow a cycle index. Its three singleton-one leaves prevent the required edges.",
+      "quantifiers": "At each length the predicate asks for some m and a bijection from the cyclic index set Fin (m + 3) to the vertex subtype.",
+      "scope_and_credit": "The term Hamiltonian in the first clause of Wei and Yang's Question 6.1 means the existence of a spanning simple cycle, beside the separately asked path condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths below five are included. At n up to two the all-zero vertex has degree zero, and at three and four a singleton-one vertex has degree one.",
+      "clause": "empty-classification",
+      "conclusion": "The universal negation is equivalent to emptiness of the set of qualifying lengths. Proving this proposition supplies the requested complete classification.",
+      "definitions": "A qualifying length is one for which the specified graph admits a spanning simple cycle as encoded by the preceding predicate.",
+      "dependencies": "The statement depends only on the defined graph and cycle. The solution uses fixed local degree and run-admissibility lemmas and supplies the successor-closure argument.",
+      "hypotheses": "There are no extra hypotheses on n and no assumption of the classification in the graph or cycle definitions.",
+      "nonvacuity": "For n at least five every longest single-run word has two degree-forced incident edges, and their closure still omits an existing vertex, the all-zero word.",
+      "quantifiers": "The outer quantifier ranges over every n : ℕ, exactly the nonnegative integer lengths in the frozen question.",
+      "scope_and_credit": "Wei and Yang posed the question and gave local deletion facts in §3.3. The submitted answer is the empty class and its global proof covers the cycle clause of Question 6.1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e344cc6b84eba75a18700d154f33d9122e739d576619c34a86f0aa2db1bd3a25",
+  "repository": "lean4human/L4H-20261209-054906-1554-AssociatedMersenneGraphHamiltonianCycles",
+  "reviewer_operation": "site-review-VnHvla5ZkG86X257rQ_KfTsn70CRPc_WMv_kJ4L3uiU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The author line and dated arXiv identifier are on p. 1. The graph is defined in §1, pp. 3–4, with Hamming distance defined on p. 1 and distinct rotations exhibited in Fig. 1 and §3.1. The §1 empty-word convention is chosen explicitly, and the conflicting vertex count in §3.1 yields the same cycle classification at n = 0. The Hamiltonian clause of Question 6.1 on p. 17 asks for every qualifying dimension. The manuscript supplies the empty answer and the Lean target expresses it for every natural number using a spanning simple cycle. Section 3.3 credits the authors for their local endpoint-deletion analysis. The global forced-cycle argument appears in the separately compiled solution. The path clause, the degree question and the cube polynomial have separately numbered Lean4Human entries.",
+  "source_digest": "d90ef1f2e9fafced0f0d768f0d6b62cd94a046efa165ed05533be26408cd8096",
+  "target_id": "proposition"
+}

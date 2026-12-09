@@ -24,6 +24,30 @@
           "value": "这一分类确定何时能将所有合规的环形词排成一个循环序列，使每一步恰改动一位。最长 1 块产生的二度顶点对所有长度至少为五的情形给出障碍。"
         }
       },
+      "review": {
+        "boundary_cases": "The target uses the singleton empty-word graph from §1 at n = 0. The variant empty count in §3.1 also excludes a Hamiltonian cycle. The all-zero word is present at every length, and an all-one word at positive length fails the following-zero condition.",
+        "correspondence": {
+          "conclusion": "The registered answer is that no length admits a Hamiltonian cycle. A universal negation of the cycle predicate expresses exactly that the set of qualifying lengths is empty.",
+          "correspondence": "The frozen English manuscript and both publication translations give the same graph and empty classification as the pinned Lean target. A bijection with a cyclic index set expresses spanning simplicity and includes the closing edge.",
+          "definitions": "Sections 1–2 and Fig. 1 supply labelled circular binary words, strict zero-run inequalities, Hamming-one edges and the simple graph setting. A Hamiltonian cycle is a simple cycle through every vertex.",
+          "hypotheses": "The input is any nonnegative length. Each vertex is a binary word satisfying the circular constraint in §1, with the empty word in length zero. There are no additional assumptions on the length.",
+          "reviewer": "site-review-VnHvla5ZkG86X257rQ_KfTsn70CRPc_WMv_kJ4L3uiU",
+          "scope": "The cycle clause is one of the two requests in Question 6.1. The path clause and Questions 6.2 and 6.3 have separate targets. The empty classification is the registered answer to the question posed by Wei and Yang, whose local endpoint-deletion argument is credited in §3.3.",
+          "source_statement": "Wei and Yang, Associated Mersenne graphs, arXiv:2407.08237v1, §6, p. 17, Question 6.1 asks which M_n are Hamiltonian or have a Hamiltonian path. The registered clause concerns Hamiltonian cycles."
+        },
+        "dependencies": "Mathlib.Algebra.Group.Fin.Basic supplies cyclic Fin arithmetic. The frozen graph and classification have no TrureTuring import. The accompanying proof uses fixed single-run and zero-word degree results and proves the global deduction.",
+        "domains": "For each n in the natural numbers the words are functions from labelled positions Fin n to Bool. Positive positions are cyclically indexed, and the cycle index has size at least three.",
+        "evidence": {
+          "audit_sha256": "46ca9ad5867f414d0c8f0a12ee1f3f75a8bc22388b5c5d1b2412ce554cc40637",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e344cc6b84eba75a18700d154f33d9122e739d576619c34a86f0aa2db1bd3a25"
+        },
+        "nonvacuity": "Every dimension has the all-zero vertex in the adopted model. Fig. 1 and the small lists in §3.1 show both edges and nontrivial graph sizes, such as 11 vertices at n = 5. The obstruction there requires more than the minimum cycle size.",
+        "preparer": "site-publication-b4d545987b95fd7743499aeca1f160940f4b733c",
+        "reviewer": "site-review-VnHvla5ZkG86X257rQ_KfTsn70CRPc_WMv_kJ4L3uiU",
+        "source_sha256": "d90ef1f2e9fafced0f0d768f0d6b62cd94a046efa165ed05533be26408cd8096",
+        "target_digest": "6985b4c5e117dc30759bcf27bd4b09decb5810b5f58c3c5bc9f8054588b302bc"
+      },
       "source": {
         "authors": [
           "Jianxin Wei",
@@ -35,7 +59,7 @@
         "revision": "b4d545987b95fd7743499aeca1f160940f4b733c",
         "sha256": "d90ef1f2e9fafced0f0d768f0d6b62cd94a046efa165ed05533be26408cd8096"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6985b4c5e117dc30759bcf27bd4b09decb5810b5f58c3c5bc9f8054588b302bc"
     }
   }
