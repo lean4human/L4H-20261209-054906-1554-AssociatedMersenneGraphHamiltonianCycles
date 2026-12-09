@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-054906-1554-AssociatedMersenneGraphHamiltonianCycles",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 0$, let $\\mathcal M_n$ be the associated Mersenne graph. Its vertices are labelled binary words of length $n$ written on a circle, with every maximal block of $1$s immediately followed by a strictly longer block of $0$s. Two vertices are adjacent if their Hamming distance is $1$.\n\nDetermine exactly which $n\\ge 0$ give a Hamiltonian cycle in $\\mathcal M_n$. The classification to prove is $\\{n\\ge 0 : \\mathcal M_n\\text{ has a Hamiltonian cycle}\\}=\\varnothing$.",
+          "title": "Hamiltonian cycles in associated Mersenne graphs (Wei–Yang, Question 6.1)",
+          "value": "The classification determines when the admissible circular words can be listed cyclically with one bit changing at every step. The degree-two vertices from longest blocks give an obstruction in all lengths at least five."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，令 $\\mathcal M_n$ 为关联梅森图。顶点是位置带标号的长度为 $n$ 的环形二进制词，其中每个极大的 $1$ 块后面都紧接着一个严格更长的 $0$ 块。两个顶点的汉明距离为 $1$ 时相邻。\n\n确定所有使 $\\mathcal M_n$ 含有哈密顿环的 $n\\ge 0$。待证分类为 $\\{n\\ge 0 : \\mathcal M_n\\text{ 含有哈密顿环}\\}=\\varnothing$。",
+          "title": "关联梅森图的哈密顿环（Wei–Yang 问题 6.1）",
+          "value": "这一分类确定何时能将所有合规的环形词排成一个循环序列，使每一步恰改动一位。最长 1 块产生的二度顶点对所有长度至少为五的情形给出障碍。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jianxin Wei",
+          "Yujun Yang"
+        ],
+        "locator": "arXiv:2407.08237v1, §6, p. 17, Question 6.1, Hamiltonian-cycle clause. See §1, pp. 3–4 for the graph and §3.3, p. 9 for the local neighbor analysis.",
+        "path": "README.md",
+        "prior_credit": "Jianxin Wei and Yujun Yang posed the question and established the local adjacency facts in §3.3, including endpoint deletion in Lemmas 3.5 and 3.6. The empty classification follows by applying those facts to every rotation of a longest block of 1s. The resulting forced cycle omits the all-zero word. The Lean deduction uses TrureTuring’s fixed single-run and zero-word degree lemmas for the local degree input.",
+        "revision": "b4d545987b95fd7743499aeca1f160940f4b733c",
+        "sha256": "d90ef1f2e9fafced0f0d768f0d6b62cd94a046efa165ed05533be26408cd8096"
+      },
+      "state": "preparing",
+      "target_digest": "6985b4c5e117dc30759bcf27bd4b09decb5810b5f58c3c5bc9f8054588b302bc"
+    }
+  }
 }
